@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>عشيرة الفينيكس | PHOENIX CLAN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #050508; --fire-red: #e61c1c; --fire-orange: #ff6a00; --gold: #ffca28;
+            --text-light: #e0e0e0; --text-muted: #a0a0a5; --header-height: 60px; --bar-height: 35px; --total-top: calc(var(--header-height) + var(--bar-height));
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { background: #000; color: var(--text-light); font-family: 'Cairo', sans-serif; overflow-x: hidden; min-height: 100dvh; display: flex; flex-direction: column; padding-top: var(--total-top); }
+
+        /* === شريط الإعلانات === */
+        #announcement-bar {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--bar-height);
+            background: linear-gradient(90deg, var(--fire-red), var(--fire-orange)); color: #fff;
+            text-align: center; padding: 6px 10px; font-weight: 700; font-size: 0.8rem; z-index: 1001;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            box-shadow: 0 2px 20px rgba(230, 28, 28, 0.3);
+        }
+
+        /* === الهيدر === */
+        header {
+            width: 100%; height: var(--header-height); padding: 0 20px; display: flex; justify-content: space-between; align-items: center;
+            position: fixed; top: var(--bar-height); left: 0; z-index: 500; background: rgba(5, 5, 8, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .logo { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 900; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { background: linear-gradient(135deg, var(--gold), var(--fire-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: none; flex-direction: column; position: fixed; top: 0; left: 0; width: 100vw; height: 100dvh; background: rgba(5, 5, 8, 0.98); backdrop-filter: blur(20px); padding: 80px 30px; gap: 20px; z-index: 600; }
+        .nav-links.open { display: flex; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-weight: 700; font-size: 1.5rem; text-align: center; padding: 15px; border-radius: 12px; transition: 0.3s; }
+        .nav-links a:active { color: #fff; background: rgba(255, 111, 0, 0.1); }
+        .hamburger { display: flex; flex-direction: column; cursor: pointer; background: none; border: none; gap: 5px; padding: 5px; z-index: 700; }
+        .hamburger span { width: 25px; height: 2.5px; background: var(--text-light); border-radius: 3px; transition: 0.3s; }
+
+        /* ============================================= */
+        /* === الدخلة الترويجية (3 ثوانٍ، تختفي تلقائياً) === */
+        /* ============================================= */
+        #promo-intro {
+            position: fixed; inset: 0; width: 100vw; height: 100dvh;
+            background: #000; z-index: 9999; display: flex; justify-content: center; align-items: center;
+            flex-direction: column; transition: opacity 0.8s ease, visibility 0.8s ease;
+            visibility: visible; opacity: 1;
+        }
+        #promo-intro.hidden { visibility: hidden; opacity: 0; pointer-events: none; }
+
+        .promo-content {
+            text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
+            animation: fadeInScale 1.5s ease-out;
+        }
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .promo-logo {
+            font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 900;
+            background: linear-gradient(135deg, #9b59b6, #2c3e50, #000000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+            letter-spacing: 5px;
+        }
+        .promo-text {
+            font-size: 1.1rem; color: var(--text-light); font-weight: 300;
+            text-shadow: 0 0 20px rgba(255,255,255,0.1);
+            max-width: 90%; line-height: 1.6;
+        }
+        .promo-text strong { color: var(--gold); font-weight: 700; }
+
+        /* === خلفية الفضاء 3D === */
+        #space-bg { position: fixed; inset: 0; width: 100vw; height: 100dvh; background: radial-gradient(ellipse at bottom, #0b0b1a 0%, #000000 70%); z-index: -2; pointer-events: none; }
+        #space-bg::before, #space-bg::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(circle at 20% 30%, rgba(255, 106, 0, 0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 80% 70%, rgba(230, 28, 28, 0.05) 0%, transparent 50%);
+            animation: nebulae 20s ease-in-out infinite alternate;
+        }
+        #space-bg::after {
+            background: radial-gradient(circle at 60% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 40%);
+            animation-duration: 25s; animation-direction: alternate-reverse;
+        }
+        @keyframes nebulae { 0% { transform: scale(1) rotate(0deg); opacity: 0.5; } 100% { transform: scale(1.4) rotate(20deg); opacity: 1; } }
+
+        #space-canvas { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: -1; pointer-events: none; }
+
+        /* === الموقع الرئيسي === */
+        #main-site { position: relative; z-index: 1; opacity: 0; transition: opacity 1s ease; }
+        #main-site.show { opacity: 1; }
+
+        /* === الأشكال 3D === */
+        .hero-3d-rings { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(300px, 70vw); height: min(300px, 70vw); perspective: 1000px; z-index: -1; pointer-events: none; }
+        .ring { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; border-radius: 50%; border: 2px solid rgba(255, 106, 0, 0.3); transform-style: preserve-3d; animation: spinRing 10s linear infinite; }
+        .ring:nth-child(1) { border-color: var(--fire-orange); animation-duration: 8s; transform: translate(-50%, -50%) rotateX(60deg); }
+        .ring:nth-child(2) { border-color: var(--gold); animation-duration: 12s; transform: translate(-50%, -50%) rotateY(60deg) rotateZ(45deg); border-width: 3px; }
+        .ring:nth-child(3) { border-color: var(--fire-red); animation-duration: 15s; transform: translate(-50%, -50%) rotateX(80deg) rotateY(30deg); border-style: dotted; }
+        @keyframes spinRing { 0% { transform: translate(-50%, -50%) rotateX(0deg) rotateY(0deg) rotateZ(0deg); } 100% { transform: translate(-50%, -50%) rotateX(360deg) rotateY(360deg) rotateZ(360deg); } }
+
+        .cube-3d-container { width: min(80px, 20vw); height: min(80px, 20vw); perspective: 800px; margin: 20px auto; transform-style: preserve-3d; animation: floatCube 4s ease-in-out infinite; }
+        .cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: rotateCube 10s linear infinite; }
+        .cube-face { position: absolute; width: 100%; height: 100%; background: rgba(255, 106, 0, 0.1); border: 2px solid var(--fire-orange); border-radius: 8px; }
+        .cube-face.front { transform: translateZ(calc(40px)); } .cube-face.back { transform: rotateY(180deg) translateZ(calc(40px)); }
+        .cube-face.left { transform: rotateY(-90deg) translateZ(calc(40px)); } .cube-face.right { transform: rotateY(90deg) translateZ(calc(40px)); }
+        .cube-face.top { transform: rotateX(90deg) translateZ(calc(40px)); } .cube-face.bottom { transform: rotateX(-90deg) translateZ(calc(40px)); }
+        @keyframes rotateCube { 0% { transform: rotateX(0deg) rotateY(0deg); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
+        @keyframes floatCube { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+        /* === الأقسام === */
+        .hero { min-height: calc(100dvh - var(--total-top)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30px 15px 40px; position: relative; overflow: hidden; }
+        .hero-badge { background: rgba(255, 111, 0, 0.1); border: 1px solid rgba(255, 111, 0, 0.15); padding: 6px 16px; border-radius: 30px; font-size: 0.75rem; font-weight: 700; color: var(--gold); margin-bottom: 15px; }
+        .hero-title { font-family: 'Cinzel', serif; font-size: clamp(3.5rem, 10vw, 7rem); font-weight: 900; letter-spacing: 8px; background: linear-gradient(135deg, var(--gold), var(--fire-orange), var(--fire-red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: clamp(1.2rem, 4vw, 2rem); font-weight: 900; color: #fff; margin-bottom: 15px; text-shadow: 0 0 20px rgba(0,0,0,0.8); }
+        .hero-desc { font-size: clamp(0.9rem, 2vw, 1.1rem); color: var(--text-muted); line-height: 1.7; margin-bottom: 30px; padding: 0 5px; text-shadow: 0 0 10px #000; }
+        .btn-group { display: flex; flex-direction: column; width: 100%; gap: 15px; padding: 0 10px; }
+        .btn-primary, .btn-secondary { padding: 16px 20px; font-size: 1rem; font-weight: 800; border: none; border-radius: 50px; cursor: pointer; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; }
+        .btn-primary { background: linear-gradient(135deg, var(--fire-orange), var(--fire-red)); color: #fff; box-shadow: 0 0 30px rgba(255, 111, 0, 0.3); }
+        .btn-secondary { background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); color: #fff; border: 1px solid rgba(255, 255, 255, 0.15); }
+
+        .section-container { max-width: 100%; margin: 0 auto; padding: 50px 15px; position: relative; }
+        .section-title { text-align: center; font-size: clamp(1.8rem, 5vw, 2.5rem); font-weight: 900; margin-bottom: 15px; color: #fff; text-shadow: 0 0 30px #000; }
+        .section-desc { text-align: center; color: var(--text-muted); max-width: 100%; margin: 0 auto 30px; font-size: 0.95rem; text-shadow: 0 0 10px #000; }
+        .grid-cards { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        .card { background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 30px 20px; text-align: center; min-height: 220px; display: flex; flex-direction: column; justify-content: center; }
+        .card-icon { font-size: 2.8rem; margin-bottom: 15px; display: block; }
+        .card-title { font-size: 1.3rem; font-weight: 900; margin-bottom: 10px; color: #fff; }
+        .card-desc { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+        /* === مملكة الغربان === */
+        .kingdom-section { background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); padding: 40px 0; }
+        .kingdom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 100%; margin: 0 auto; padding: 0 15px; }
+        .kingdom-card { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); border: 1px solid rgba(255, 111, 0, 0.15); border-radius: 16px; padding: 20px 15px; text-align: center; }
+        .kingdom-card .icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+        .kingdom-card .highlight { color: var(--gold); font-weight: 700; font-size: 1rem; display: block; margin-top: 5px; }
+
+        /* === قسم خبر مسرب (Valkyrie) === */
+        .leak-section {
+            background: rgba(255, 0, 0, 0.05); backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 0, 0, 0.2); border-radius: 20px;
+            padding: 40px 20px; margin: 30px 15px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .leak-section::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 0, 0, 0.1), transparent, rgba(255, 0, 0, 0.1), transparent);
+            animation: spinLeak 10s linear infinite; pointer-events: none;
+        }
+        @keyframes spinLeak {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .leak-content { position: relative; z-index: 1; }
+        .leak-title { color: #ff4444; font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 10px; text-shadow: 0 0 20px rgba(255,0,0,0.5); }
+        .leak-text { color: var(--text-light); font-size: 1.1rem; line-height: 1.8; max-width: 800px; margin: 0 auto; }
+        .leak-text strong { color: var(--gold); }
+
+        /* === صفوة العشيرة === */
+        .members-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 100%; margin: 0 auto; }
+        .member-card { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); border-radius: 16px; padding: 20px 15px; text-align: center; }
+        .member-avatar { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--fire-orange), var(--fire-red)); margin: 0 auto 10px; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; color: #fff; box-shadow: 0 0 20px rgba(255,111,0,0.3); }
+        .member-name { font-size: 1.1rem; font-weight: 900; color: #fff; }
+        .member-rank { font-size: 0.8rem; color: var(--gold); font-weight: 700; margin: 3px 0; }
+
+        .join-section { text-align: center; padding: 50px 15px; background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); }
+        .join-section h2 { font-size: clamp(1.8rem, 5vw, 2.2rem); margin-bottom: 10px; color: #fff; }
+        .btn-wa { background: #25D366; color: #fff; box-shadow: 0 0 25px rgba(37, 211, 102, 0.3); }
+
+        /* === تواصل مع الإدارة (أزرار واتساب بنفس ألوان الموقع) === */
+        .contact-grid { display: grid; grid-template-columns: 1fr; gap: 15px; max-width: 100%; margin: 0 auto; }
+        .contact-card { background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; padding: 20px; text-align: center; }
+        .contact-card .wa-btn {
+            display: inline-block; margin-top: 10px; padding: 8px 20px;
+            background: linear-gradient(135deg, var(--fire-orange), var(--fire-red));
+            color: #fff; border-radius: 30px; text-decoration: none;
+            font-weight: 700; font-size: 0.9rem; transition: 0.3s;
+            box-shadow: 0 0 20px rgba(255, 111, 0, 0.4);
+        }
+        .contact-card .wa-btn:hover { transform: scale(1.05); box-shadow: 0 0 40px var(--gold); }
+
+        footer { text-align: center; padding: 40px 15px 20px; border-top: 1px solid rgba(255,255,255,0.05); color: #777; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); }
+
+        @media (min-width: 768px) {
+            .btn-group { flex-direction: row; width: auto; gap: 20px; }
+            .btn-primary, .btn-secondary { width: auto; padding: 18px 40px; }
+            .grid-cards { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+            .kingdom-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .members-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+            .contact-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .nav-links { display: flex !important; flex-direction: row; position: static; height: auto; width: auto; background: none; padding: 0; gap: 20px; box-shadow: none; }
+            .nav-links a { font-size: 0.9rem; padding: 5px 0; border: none; }
+            .hamburger { display: none !important; }
+        }
+
+        .fade-up { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
+
+        #back-to-top { position: fixed; bottom: 20px; right: 20px; width: 45px; height: 45px; background: linear-gradient(135deg, var(--fire-orange), var(--fire-red)); border: none; border-radius: 50%; color: #fff; font-size: 1.2rem; cursor: pointer; opacity: 0; transform: translateY(20px); transition: 0.4s; z-index: 400; display: flex; justify-content: center; align-items: center; pointer-events: none; }
+        #back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================= -->
+    <!-- الدخلة الترويجية (3 ثوانٍ، تختفي تلقائياً)     -->
+    <!-- ============================================= -->
+    <div id="promo-intro">
+        <div class="promo-content">
+            <div class="promo-logo">&lt;/Arise&gt;</div>
+            <p class="promo-text">
+                تم التطوير بواسطة <strong>Arise</strong><br>
+                للتواصل: رابط موقعنا في نهاية الصفحة
+            </p>
+        </div>
+    </div>
+
+    <!-- شريط الإعلانات -->
+    <div id="announcement-bar">🔥 مرحباً بكم في نقابة الفينيكس!</div>
+
+    <!-- خلفية الفضاء -->
+    <div id="space-bg"></div>
+    <canvas id="space-canvas"></canvas>
+
+    <!-- الموقع الرئيسي -->
+    <div id="main-site">
+        <header>
+            <a href="#hero" class="logo"><span>PHOENIX</span> 🔥</a>
+            <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+            <nav class="nav-links" id="navLinks">
+                <a href="#hero" onclick="closeMenu()">الرئيسية</a>
+                <a href="#about" onclick="closeMenu()">تعريف النقابة</a>
+                <a href="#kingdom" onclick="closeMenu()">مملكة الغربان</a>
+                <a href="#leak" onclick="closeMenu()">خبر مسرب</a>
+                <a href="#members" onclick="closeMenu()">صفوة العشيرة</a>
+                <a href="#activities" onclick="closeMenu()">الفعاليات</a>
+                <a href="#join" onclick="closeMenu()">انضم لنا</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- قسم الهيرو -->
+            <section class="hero" id="hero">
+                <div class="hero-3d-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+                <div class="hero-badge">أكبر نقابة أوتاكو في الفضاء</div>
+                <h1 class="hero-title">PHOENIX</h1>
+                <h2 class="hero-subtitle">عشيرة الفينيكس الأسطورية</h2>
+                <p class="hero-desc">بوابتك السحرية إلى عالم موازٍ مليء بالنقاشات الملحمية والبطولات، حيث يتحد شغف الأوتاكو في سماء واحدة.</p>
+                <div class="btn-group">
+                    <a href="#about" class="btn-primary"><span>تعريف النقابة</span></a>
+                    <a href="#activities" class="btn-secondary">استكشف الفعاليات</a>
+                </div>
+            </section>
+
+            <!-- قسم تعريف النقابة -->
+            <section class="section-container fade-up" id="about">
+                <h2 class="section-title">تعريف النقابة</h2>
+                <div style="background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); border: 1px solid rgba(255, 111, 0, 0.15); border-radius: 20px; padding: 30px 20px; text-align: center; margin: 0 auto; max-width: 900px;">
+                    <p style="font-size: 1.2rem; line-height: 2; color: var(--text-light); text-shadow: 0 0 10px rgba(0,0,0,0.8);">
+                        في <strong style="color: var(--gold); font-size: 1.3rem;">٢٩ من مايو عام ٢٠٢٥</strong>، وفي خضمّ المجهول، اشتعلت شرارة النهضة الأولى.<br>
+                        نهض <strong style="color: var(--gold);">هكاري</strong> حاملاً راية النار، ليؤسس نقابة لا تخضع إلّا لشغف الأوتاكو.<br>
+                        ووقف بجانبه <strong style="color: var(--gold);">كونت</strong>، السيف الأمين والنائب الوفي، الذي لا يلين أمام التحديات.<br>
+                        واحتضنتهم <strong style="color: var(--gold);">شيريل</strong>، المستشارة ذات الحكمة والرؤية الثاقبة، لتضيء دروبهم في أحلك الليالي.<br><br>
+                        في تلك الأثناء، كان <strong style="color: var(--gold);">سونغ</strong> – شاب شغوف بالبرمجة – يتابع صعود هذه النقابة من بعيد. عندما انضم إلى فينيكس، وقع في حب روحها وطاقتها. قرر أن يشدّ حيله، فتعمّق في عالم البرمجة حتى أتقنها، وأسّس شركته البرمجية الخاصة باسم <strong style="background: linear-gradient(135deg, #9b59b6, #2c3e50); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900;">&lt;/Arise&gt;</strong>.<br><br>
+                        وبعد أن ترسخت أركان النقابة، بادر سونغ – باسم شركته – إلى صناعة هذا الموقع، ليحوّل خيال النقابة إلى واقع ملموس يليق بفينيكس.<br><br>
+                        <span style="color: var(--fire-orange); font-size: 1.4rem; font-weight: 900;">#فينيكس_نهضة_الأوتاكو</span>
+                    </p>
+                </div>
+            </section>
+
+            <!-- قسم مملكة الغربان -->
+            <section class="kingdom-section fade-up" id="kingdom">
+                <div style="max-width:100%; margin:0 auto; padding:0 15px;">
+                    <h2 class="section-title">🐦‍⬛ مملكة الغربان</h2>
+                    <p class="section-desc">مقر نقابة الفينيكس، حيث تتربّع السيطرة تحت سماء الليل، وتحتضنها أساطير الأجداد. هنا تنبض النقابة بالحياة، وتجتمع العقول تحت ظلال الغربان.</p>
+                    <div class="cube-3d-container"><div class="cube"><div class="cube-face front"></div><div class="cube-face back"></div><div class="cube-face left"></div><div class="cube-face right"></div><div class="cube-face top"></div><div class="cube-face bottom"></div></div></div>
+                    <div class="kingdom-grid">
+                        <div class="kingdom-card"><span class="icon">🐦‍⬛</span><h3>المقر</h3><span class="highlight">مملكة الغربان</span></div>
+                        <div class="kingdom-card"><span class="icon">👑</span><h3>المؤسس</h3><span class="highlight">هكاري</span></div>
+                        <div class="kingdom-card"><span class="icon">⚡</span><h3>النائب</h3><span class="highlight">كونت</span></div>
+                        <div class="kingdom-card"><span class="icon">🕒</span><h3>التأسيس</h3><span class="highlight">٢٩ / ٥ / ٢٠٢٥</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم خبر مسرب -->
+            <section class="leak-section fade-up" id="leak">
+                <div class="leak-content">
+                    <h2 class="leak-title">⚡ خبر مسرب: مملكة فالكيري (Valkyrie)</h2>
+                    <p class="leak-text">
+                        وفقاً لمصادر موثوقة، <strong>هكاري</strong> يخطط لإنشاء مملكة جديدة تحت رايته الخاصة باسم <strong>"Valkyrie"</strong>، مملكة مستقلة تحمل رؤية مختلفة.<br>
+                        لكن المشروع <strong style="color: #ff4444;">توقف مؤقتاً</strong> بسبب ظروف غير معلنة.<br><br>
+                        <span style="color: var(--gold); font-size: 1.2rem;">رسالة من <strong>سونغ (Arise)</strong> إلى هكاري:</span><br>
+                        <em style="color: var(--text-light); font-size: 1.05rem; display: block; margin: 15px 0;">
+                            "هكاري، أنت صانع الأحلام. رأيت كيف ألهمت الجميع، والآن لديك فرصة لتخلق شيئاً عظيماً. لا تدع التردد يقتل طموحك. فالكيري تنتظر من يطلق شرارتها الأولى. أنا هنا، ومعك. توقف للحظة، ثم انطلق."
+                        </em>
+                        <br>
+                        <span style="color: var(--fire-orange);">من سونغ إلى هكاري الأسود.</span>
+                    </p>
+                    <div style="margin-top: 25px;">
+                        <a href="https://wa.me/201550052069?text=هكاري، أنت صانع الأحلام. رأيت كيف ألهمت الجميع، والآن لديك فرصة لتخلق شيئاً عظيماً. لا تدع التردد يقتل طموحك. فالكيري تنتظر من يطلق شرارتها الأولى. أنا هنا، ومعك. توقف للحظة، ثم انطلق. - من سونغ إلى هكاري الأسود." target="_blank" class="btn-primary" style="display: inline-block; padding: 12px 30px; font-size: 1rem;">🔥 تحفيز هكاري</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم صفوة العشيرة -->
+            <section class="section-container fade-up" id="members">
+                <h2 class="section-title">⚔️ صفوة العشيرة</h2>
+                <p class="section-desc">أعمدة نقابة الفينيكس وفرسانها الأوائل.</p>
+                <div class="members-grid">
+                    <div class="member-card fade-up delay-1">
+                        <div class="member-avatar">👑</div>
+                        <div class="member-name">هكاري</div>
+                        <div class="member-rank">🏆 المؤسس</div>
+                    </div>
+                    <div class="member-card fade-up delay-2">
+                        <div class="member-avatar">⚔️</div>
+                        <div class="member-name">كونت</div>
+                        <div class="member-rank">نائب المؤسس</div>
+                    </div>
+                    <div class="member-card fade-up delay-3">
+                        <div class="member-avatar">🛡️</div>
+                        <div class="member-name">شيريل</div>
+                        <div class="member-rank">المستشارة</div>
+                    </div>
+                    <div class="member-card fade-up delay-4">
+                        <div class="member-avatar">💻</div>
+                        <div class="member-name" style="background: linear-gradient(135deg, #9b59b6, #2c3e50); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900;">&lt;/Arise&gt;</div>
+                        <div class="member-rank">مطور الموقع</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم الفعاليات -->
+            <section class="section-container fade-up" id="activities">
+                <h2 class="section-title">قاعات العشيرة</h2>
+                <p class="section-desc">أنشطة يومية وأسبوعية لشحذ مهارات الأوتاكو.</p>
+                <div class="grid-cards">
+                    <div class="card fade-up delay-1"><div class="card-icon">🔥</div><h3 class="card-title">نقاشات حارقة</h3><p class="card-desc">تحليلات تفصيلية وشاملة لأحدث الحلقات والفصول فور صدورها.</p></div>
+                    <div class="card fade-up delay-2"><div class="card-icon">⚔️</div><h3 class="card-title">بطولات الأوتاكو</h3><p class="card-desc">مسابقات تنافسية وتحديات معرفية لاختبار عمق معرفتك بعالم الأنمي والمانجا.</p></div>
+                </div>
+            </section>
+
+            <!-- قسم انضم لنا -->
+            <section class="join-section fade-up" id="join">
+                <h2>🔥 انضم لجروب الاستقبال 🔥</h2>
+                <p>انضم إلى جروب الواتساب الرسمي وابدأ رحلتك مع عشيرة الفينيكس.</p>
+                <a href="https://chat.whatsapp.com/E1nj1RPPYf3E0Te1P1uNTG?s=cl&p=a&ilr=1&amv=2" target="_blank" class="btn-primary btn-wa" style="font-size:1.1rem; padding: 16px 20px;"><span>انضم عبر واتساب</span> 📲</a>
+            </section>
+
+            <!-- ============================================= -->
+            <!-- قسم تواصل مع الإدارة (أزرار واتساب بنفس ألوان الموقع) -->
+            <!-- ============================================= -->
+            <section class="section-container fade-up" id="contact">
+                <h2 class="section-title">تواصل مع الإدارة</h2>
+                <div class="contact-grid">
+                    <div class="contact-card fade-up delay-1">
+                        <h4>المؤسس (هكاري)</h4>
+                        <div style="color:#fff; font-weight:700; direction:ltr;">+20 155 005 2069</div>
+                        <a href="https://wa.me/201550052069" target="_blank" rel="noopener" class="wa-btn">📲 تواصل عبر واتساب</a>
+                    </div>
+                    <div class="contact-card fade-up delay-2">
+                        <h4>النائب (كونت)</h4>
+                        <div style="color:#fff; font-weight:700; direction:ltr;">+966 55 110 9622</div>
+                        <a href="https://wa.me/966551109622" target="_blank" rel="noopener" class="wa-btn">📲 تواصل عبر واتساب</a>
+                    </div>
+                    <div class="contact-card fade-up delay-3">
+                        <h4>مطور الموقع (&lt;/Arise&gt;)</h4>
+                        <div style="color:#fff; font-weight:700; direction:ltr;">+20 113 154 3403</div>
+                        <a href="https://wa.me/201131543403" target="_blank" rel="noopener" class="wa-btn">📲 تواصل عبر واتساب</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- التذييل -->
+        <footer>
+            <p>تم التصميم بواسطة <a href="https://aaaa159.github.io/Arise/" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #9b59b6, #2c3e50); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; text-decoration: none;">&lt;/Arise&gt;</a></p>
+        </footer>
+    </div>
+
+    <button id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+    <script>
+        // =============================================
+        // نظام الجسيمات الفضائية الخلفية
+        // =============================================
+        const sCanvas = document.getElementById('space-canvas');
+        const sCtx = sCanvas.getContext('2d');
+        let stars = [], sAnimId;
+        let starCount = 0;
+
+        function resizeSCanvas() { sCanvas.width = window.innerWidth; sCanvas.height = window.innerHeight; initStars(); }
+        window.addEventListener('resize', resizeSCanvas);
+        
+        function initStars() {
+            stars = [];
+            starCount = Math.min(200, Math.floor(window.innerWidth / 2));
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * sCanvas.width * 2 - sCanvas.width,
+                    y: Math.random() * sCanvas.height * 2 - sCanvas.height,
+                    z: Math.random() * sCanvas.width,
+                    size: Math.random() * 1.5 + 0.5,
+                    speed: Math.random() * 2 + 0.5
+                });
+            }
+        }
+        resizeSCanvas();
+
+        function animateStars() {
+            sCtx.clearRect(0, 0, sCanvas.width, sCanvas.height);
+            for (let i = 0; i < stars.length; i++) {
+                let star = stars[i];
+                star.z -= star.speed;
+                if (star.z <= 0) {
+                    star.z = sCanvas.width;
+                    star.x = (Math.random() - 0.5) * sCanvas.width * 2;
+                    star.y = (Math.random() - 0.5) * sCanvas.height * 2;
+                }
+                let x = (star.x - sCanvas.width / 2) * (sCanvas.width / star.z) + sCanvas.width / 2;
+                let y = (star.y - sCanvas.height / 2) * (sCanvas.width / star.z) + sCanvas.height / 2;
+                sCtx.beginPath();
+                sCtx.arc(x, y, star.size, 0, Math.PI * 2);
+                const hue = Math.random() > 0.8 ? 40 : 0;
+                sCtx.fillStyle = `hsl(${hue}, 20%, ${Math.min(100, 100 - (star.z / sCanvas.width) * 100)}%)`;
+                sCtx.fill();
+            }
+            sAnimId = requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        // =============================================
+        // التحكم في الدخلة الترويجية (تختفي تلقائياً بعد 3 ثوان)
+        // =============================================
+        function skipPromo() {
+            const promo = document.getElementById('promo-intro');
+            const site = document.getElementById('main-site');
+            promo.classList.add('hidden');
+            site.classList.add('show');
+            document.getElementById('announcement-bar').style.transform = 'translateY(0)';
+        }
+
+        // الدخلة تختفي تلقائياً بعد 3000 مللي ثانية (3 ثوانٍ)
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                skipPromo();
+            }, 3000);
+        });
+
+        // تفاعلات الموقع
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+        function closeMenu() { document.getElementById('navLinks').classList.remove('open'); }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const st = document.documentElement.scrollTop || document.body.scrollTop;
+            document.getElementById('back-to-top').classList.toggle('visible', st > 200);
+        }, { passive: true });
+    </script>
+</body>
+</html>
